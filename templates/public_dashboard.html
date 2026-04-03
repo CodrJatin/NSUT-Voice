@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>NSUT | Public Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: #f0f2f5;
+            padding-top: 20px;
+        }
+
+        .issue-card {
+            border-radius: 15px;
+            border: none;
+            overflow: hidden;
+            background: white;
+            transition: 0.3s ease;
+            height: 100%;
+        }
+
+        .issue-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .cat-tag {
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 5px;
+        }
+
+        .tag-Urgent {
+            background: #ffe5e5;
+            color: #d63031;
+        }
+
+        .tag-Moderate {
+            background: #fff4e5;
+            color: #e67e22;
+        }
+
+        .tag-General {
+            background: #e5f9ed;
+            color: #27ae60;
+        }
+
+        .img-container {
+            height: 200px;
+            background: #eee;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .status-indicator {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .status-pill {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .pill-Solved {
+            background: #27ae60;
+            color: white;
+        }
+
+        .pill-Pending {
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+        }
+
+        .admin-controls {
+            background: #f8f9fa;
+            border-top: 1px solid #eee;
+            padding: 15px;
+        }
+
+        .btn:disabled {
+            opacity: 0.8;
+            cursor: not-allowed;
+            border: none;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d !important;
+            color: white !important;
+        }
+
+        .btn-danger {
+            background-color: #d63031 !important;
+            color: white !important;
+        }
+
+        .complaint-row {
+            background: white;
+            border-radius: 12px;
+            padding: 15px 25px;
+            margin-bottom: 12px;
+            transition: 0.2s;
+            cursor: pointer;
+            border: 1px solid #eef0f2;
+        }
+
+        .complaint-row:hover {
+            background: #fdfdfd;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .evidence-img {
+            max-width: 300px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .chat-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .chat-scroll {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+
+        .btn-upvote-active {
+            background-color: #0d6efd !important;
+            color: white !important;
+            border: none;
+        }
+
+        .btn-upvote-active:hover {
+            transform: none !important;
+            /* Remove hover lift if any */
+            box-shadow: none !important;
+        }
+
+        .chat-section {
+            background: #ffffff;
+            border-left: 1px solid #dee2e6;
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-scroll {
+            flex-grow: 1;
+            max-height: 400px;
+            /* Increased height */
+            overflow-y: auto;
+            margin-bottom: 15px;
+            padding-right: 10px;
+        }
+
+        .msg-bubble {
+            background: #f1f0f0;
+            padding: 8px 12px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            max-width: 85%;
+        }
+
+        .msg-own {
+            background: #007bff;
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <h2 class="fw-bold"><i class="fas fa-broadcast-tower text-primary"></i> Live Campus Feed</h2>
+            <div>
+                <a href="/dashboard" class="btn btn-dark shadow-sm">Home</a>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-md-6 mx-auto">
+                <div class="input-group shadow-sm" style="border-radius: 25px; overflow: hidden;">
+                    <span class="input-group-text bg-white border-0"><i class="fas fa-search text-muted"></i></span>
+                    <input type="text" id="searchInput" class="form-control border-0 py-2"
+                        placeholder="Search by title, category, or description..." onkeyup="filterComplaints()">
+                </div>
+            </div>
+        </div>
+        <div id="noResults" class="text-center py-5 text-muted" style="display: none;">
+            <i class="fas fa-search-minus fa-3x mb-3"></i>
+            <p>No complaints match your search.</p>
+        </div>
+        <div class="complaint-list">
+            {% for c in complaints|reverse %}
+            <div class="complaint-row shadow-sm">
+                <div class="d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
+                    data-bs-target="#details-{{ c.id }}">
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="status-indicator pill-{{ c.status }}">{{ c.status }}</span>
+                        <h5 class="mb-0 fw-bold">{{ c.title }}</h5>
+                        <span class="cat-tag tag-{{ c.category }}">{{ c.category }}</span>
+                    </div>
+
+                    <div class="text-end text-muted small">
+                        <span class="me-3"><i class="fas fa-user-circle"></i> {{ "Anonymous" if c.is_anon else
+                            c.user_id.split('@')[0] }}</span>
+                        <span class="me-3"><i class="fas fa-clock"></i> {{ c.date }}</span>
+                        <span class="text-primary fw-bold"><i class="fas fa-arrow-up"></i> {{ c.upvotes }}</span>
+                    </div>
+                </div>
+
+                <div class="collapse" id="details-{{ c.id }}">
+                    <hr>
+                    <div class="row g-0">
+                        <div class="col-md-6 p-4 border-end">
+                            <h6 class="fw-bold"><i class="fas fa-align-left"></i> Description</h6>
+                            <p class="text-dark" style="white-space: pre-wrap;">{{ c.desc }}</p>
+
+                            {% if c.img %}
+                            <div class="mb-3 text-center">
+                                <img src="/static/uploads/{{ c.img }}" class="img-fluid rounded shadow-sm"
+                                    style="max-height: 250px;">
+                            </div>
+                            {% endif %}
+
+                            <div class="mt-4 pt-3 border-top">
+                                <div class="d-flex gap-2">
+                                    {% if user == 'admin@nsut.ac.in' %}
+                                    {% if c.status != 'Solved' %}
+                                    <a href="/admin/solve/{{ c.id }}" class="btn btn-sm btn-success">
+                                        <i class="fas fa-check"></i> Solve
+                                    </a>
+                                    {% endif %}
+                                    <a href="/admin/strike/{{ c.user_id }}" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-gavel"></i> Strike
+                                    </a>
+                                    {% else %}
+                                    {% if c.id|int in user_upvotes %}
+                                    <a href="/upvote/{{ c.id }}" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-thumbs-up"></i> Upvoted
+                                    </a>
+                                    {% else %}
+                                    <a href="/upvote/{{ c.id }}" class="btn btn-sm btn-outline-primary">
+                                        <i class="far fa-thumbs-up"></i> Upvote
+                                    </a>
+                                    {% endif %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="chat-section">
+                                <h6 class="fw-bold mb-3"><i class="fas fa-comments"></i> Discussion</h6>
+                                <div class="chat-scroll d-flex flex-column">
+                                    {% set ns = namespace(found=false) %}
+                                    {% for m in messages %}
+                                    {% if m.complaint_id|int == c.id|int %}
+                                    {% set ns.found = true %}
+                                    <div class="msg-bubble {% if m.user_id == user %}msg-own{% endif %}">
+                                        <small class="d-block fw-bold" style="font-size: 0.7rem;">
+                                            <i class="fas fa-user"></i> {{ m.user_id.split('@')[0] }} • {{ m.date }}
+                                        </small>
+                                        {{ m.text }}
+                                    </div>
+                                    {% endif %}
+                                    {% endfor %}
+
+                                    {% if not ns.found %}
+                                    <div class="text-center py-5 text-muted">
+                                        <i class="fas fa-comment-slash fa-2x mb-2"></i>
+                                        <p>No messages yet.</p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+
+                                <form action="/chat/{{ c.id }}" method="POST" class="mt-auto">
+                                    <div class="input-group">
+                                        <input type="text" name="message" class="form-control shadow-none"
+                                            placeholder="Type your message..." required>
+                                        <button class="btn btn-primary px-3" type="submit">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var hash = window.location.hash;
+            if (hash) {
+                var targetCollapse = document.querySelector(hash);
+                if (targetCollapse) {
+                    var bsCollapse = new bootstrap.Collapse(targetCollapse, {
+                        show: true
+                    });
+
+                    targetCollapse.parentElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+
+        function filterComplaints() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let complaints = document.getElementsByClassName('complaint-row');
+
+            for (let i = 0; i < complaints.length; i++) {
+                // We search through the Title and the Category Tag
+                let title = complaints[i].querySelector('h5').innerText.toLowerCase();
+                let category = complaints[i].querySelector('.cat-tag').innerText.toLowerCase();
+
+                if (title.includes(input) || category.includes(input)) {
+                    complaints[i].style.display = "";
+                } else {
+                    complaints[i].style.display = "none";
+                }
+            }
+            let visibleCount = 0;
+            for (let i = 0; i < complaints.length; i++) {
+                // ... (existing logic)
+                if (title.includes(input) || category.includes(input)) {
+                    complaints[i].style.display = "";
+                    visibleCount++;
+                } else {
+                    complaints[i].style.display = "none";
+                }
+            }
+            document.getElementById('noResults').style.display = visibleCount === 0 ? "block" : "none";
+        }
+    </script>
+</body>
+
+</html>

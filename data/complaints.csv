@@ -1,0 +1,14 @@
+id,user_id,title,desc,category,img,is_anon,upvotes,status,date
+1,rahul.22bt@nsut.ac.in,Broken Fan in Block 3,The central fan in Room 204 is making a grinding noise.,General,,False,3,Solved,2026-03-28
+2,priya.21it@nsut.ac.in,No Water in Girls Hostel,No water supply in the washrooms of Wing B since 7 AM.,Urgent,leak.jpg,False,15,Pending,2026-04-03
+3,sneha.23cs@nsut.ac.in,Library WiFi Down,The NSUT-FREE WiFi is not connecting in the basement area.,Moderate,,True,8,Pending,2026-04-02
+4,aman.20ee@nsut.ac.in,Street Light Flickering,Light near the main gate flickers at night.,General,,False,2,Pending,2026-04-03
+5,vikram.24me@nsut.ac.in,Lab Equipment Damaged,The vernier calipers in Physics Lab 2 are bent.,Moderate,,False,1,Solved,2026-03-25
+6,ishita.22ec@nsut.ac.in,Stray Dogs near Canteen,A pack of stray dogs is acting aggressive near the Amul parlor.,Urgent,,True,22,Pending,2026-04-03
+7,kunal.21ice@nsut.ac.in,Lift Not Working,Lift in the Admin block is stuck on the 4th floor.,Urgent,,False,11,Pending,2026-04-03
+8,rahul.22bt@nsut.ac.in,Projector Cable Missing,HDMI cable missing in LT-4.,General,,False,0,Solved,2026-03-20
+9,riya.23ai@nsut.ac.in,Mess Food Quality,The dinner served on Wednesday was extremely oily.,Moderate,,True,14,Pending,2026-04-01
+10,aman.20ee@nsut.ac.in,Water Cooler Dirty,The water cooler near the auditorium has algae.,Urgent,,False,19,Pending,2026-04-03
+11,rahul.22bt@nsut.ac.in,Gym Weights Missing,Several 10kg plates are missing from the gym.,General,,False,4,Pending,2026-04-02
+12,priya.21it@nsut.ac.in,Software License Expired,MATLAB license expired on Lab PC 14.,Moderate,,False,2,Solved,2026-03-15
+13,jatin@nsut.ac.in,North gate is a garbage dump,the title is descriptive enough,General,1775233949_garbage.jpg,True,1,Pending,2026-04-03

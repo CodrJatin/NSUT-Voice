@@ -1,0 +1,12 @@
+college_id,password,strikes,monthly_count,status
+admin@nsut.ac.in,admin123,0,0,Active
+rahul.22bt@nsut.ac.in,pass123,0,3,Active
+priya.21it@nsut.ac.in,pass123,0,2,Active
+sneha.23cs@nsut.ac.in,pass123,1,1,Active
+aman.20ee@nsut.ac.in,pass123,0,2,Active
+vikram.24me@nsut.ac.in,pass123,0,1,Active
+ishita.22ec@nsut.ac.in,pass123,2,1,Active
+kunal.21ice@nsut.ac.in,pass123,0,1,Active
+riya.23ai@nsut.ac.in,pass123,0,1,Active
+jatin.20bt@nsut.ac.in,pass123,0,0,Active
+jatin@nsut.ac.in,jatin,0,1,Active

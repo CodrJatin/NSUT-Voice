@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | NSUT Voice</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body { background: linear-gradient(120deg, #2c3e50, #4ca1af); height: 100vh; display: flex; align-items: center; }
+        .login-card { background: white; border-radius: 15px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); width: 100%; max-width: 400px; margin: auto; }
+        .btn-nsut { background: #2c3e50; color: white; transition: 0.3s; }
+        .btn-nsut:hover { background: #1a252f; color: white; }
+    </style>
+</head>
+<body>
+    <div class="login-card text-center">
+        <h2 class="mb-3">NSUT Voice</h2>
+        <p class="text-muted">Grievance Redressal Portal</p>
+        <hr>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} small">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form action="/login" method="POST">
+            <div class="mb-3 text-start">
+                <label class="form-label">College Email ID</label>
+                <input type="email" name="email" class="form-control" placeholder="example@nsut.ac.in" 
+                       required pattern=".+@nsut\.ac\.in" title="Please use your official NSUT email">
+            </div>
+            <div class="mb-3 text-start">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-nsut w-100 py-2">Login</button>
+        </form>
+        <div class="mt-4">
+            <small class="text-muted">Default Admin: admin@nsut.ac.in <br> Pass: admin123</small>
+        </div>
+    </div>
+</body>
+</html>

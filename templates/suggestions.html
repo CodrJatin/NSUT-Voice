@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Innovation Hub | NSUT</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background: #f8f9fa; padding: 50px; }
+        .hub-card { border-radius: 20px; border: none; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .admin-box { background: white; border-left: 5px solid #007bff; margin-bottom: 15px; padding: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% if user == 'admin@nsut.ac.in' %}
+            <div class="d-flex justify-content-between mb-4">
+                <h2><i class="fas fa-inbox text-primary"></i> Suggestions Inbox</h2>
+                <a href="/dashboard" class="btn btn-dark">Back</a>
+            </div>
+            {% for s in suggestions|reverse %}
+                <div class="admin-box shadow-sm">
+                    <div class="badge bg-light text-primary mb-2">Category: {{ s.tag if s.tag else 'General' }}</div>
+                    <h5>"{{ s.text }}"</h5>
+                    <small class="text-muted">From: {{ s.user_id }} | Date: {{ s.date }}</small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card hub-card">
+                        <div class="bg-primary p-4 text-white">
+                            <h3><i class="fas fa-lightbulb"></i> Innovation Hub</h3>
+                            <p class="m-0 opacity-75">Your ideas can change the campus.</p>
+                        </div>
+                        <div class="card-body p-4">
+                            <form action="/suggestions" method="POST">
+                                <label class="fw-bold mb-2">What area needs improvement?</label>
+                                <div class="d-flex gap-2 mb-4">
+                                    <input type="radio" class="btn-check" name="tag" id="t1" value="Campus Life" checked>
+                                    <label class="btn btn-outline-primary btn-sm" for="t1">🏫 Campus</label>
+                                    <input type="radio" class="btn-check" name="tag" id="t2" value="Canteen">
+                                    <label class="btn btn-outline-success btn-sm" for="t2">🍔 Canteen</label>
+                                    <input type="radio" class="btn-check" name="tag" id="t3" value="Library">
+                                    <label class="btn btn-outline-info btn-sm" for="t3">📚 Library</label>
+                                </div>
+                                <textarea name="text" class="form-control mb-4" rows="5" placeholder="Share your vision..."></textarea>
+                                <button class="btn btn-primary w-100 py-2 fw-bold">Submit Idea</button>
+                                <a href="/dashboard" class="btn btn-link w-100 mt-2 text-decoration-none text-muted">Go Back</a>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
